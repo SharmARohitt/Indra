@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 255 12% 8%; /* #18121c */
+    --foreground: 210 40% 98%;
+    --card: 257 12% 12%; /* #211c27 */
+    --card-foreground: 210 40% 98%;
+    --popover: 255 12% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 262 100% 72%; /* #9f55ff */
+    --primary-foreground: 210 40% 98%;
+    --secondary: 330 100% 67%; /* #ff55a5 */
+    --secondary-foreground: 210 40% 98%;
+    --muted: 257 12% 20%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 257 12% 20%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 257 12% 25%; /* #403949 */
+    --input: 257 12% 25%;
+    --ring: 262 100% 72%;
+    --radius: 0.8rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-dark-bg text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  .aurora-bg {
+    opacity: 0.15;
+    background-image: radial-gradient(
+        50% 50% at 50% 50%,
+        #ff55a5 0%,
+        rgba(255, 85, 165, 0) 100%
+      ),
+      radial-gradient(
+        50% 50% at 50% 50%,
+        #9f55ff 0%,
+        rgba(159, 85, 255, 0) 100%
+      );
+    animation: aurora 20s linear infinite;
+  }
+
+  .glass-card {
+    @apply bg-card/60 backdrop-blur-xl border border-glass-border;
+  }
+
+  .glow-button {
+    @apply bg-brand-purple/90 text-white font-bold shadow-[0_0_15px_rgba(159,85,255,0.5),0_0_30px_rgba(159,85,255,0.3)] transition-all duration-300 hover:bg-brand-purple hover:shadow-[0_0_25px_rgba(159,85,255,0.8),0_0_40px_rgba(159,85,255,0.5)];
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 8px theme('colors.brand-purple'), 0 0 20px rgba(159, 85, 255, 0.5);
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-purple/50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-brand-purple/70;
+}

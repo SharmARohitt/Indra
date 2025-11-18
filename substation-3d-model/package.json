@@ -1,0 +1,22 @@
+{
+  "name": "substation-3d-model",
+  "version": "1.0.0",
+  "description": "400/220 kV EHV AIS Substation 3D Model",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@react-three/drei": "^9.0.0",
+    "@react-three/fiber": "^8.0.0",
+    "three": "^0.150.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.150.0",
+    "vite": "^4.4.9",
+    "@vitejs/plugin-react": "^4.0.4"
+  }
+}
